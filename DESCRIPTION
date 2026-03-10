@@ -1,0 +1,19 @@
+Package: ctscore
+Title: Automatic scoring for C-tests and cloze tests
+Version: 0.0.0.9000
+Authors@R: 
+    person("Fred", "Zenker", email = "frederick.zenker@tu-braunschweig.de", role = c("aut", "cre"), comment = "https://fredzenker.github.io/")
+Description: Run the ctscore() function on a data frame for automatic scoring of C-test and cloze test responses. The data frame must have columns titled "response" and "answer". If there is a column titled "given" (referring to the given letters in a C-test), it will be concatenated with the "response" column prior to scoring.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Imports:
+    dplyr,
+    stringr,
+    hunspell,
+    purrr
+Suggests: 
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr

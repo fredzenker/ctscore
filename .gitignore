@@ -1,0 +1,17 @@
+# R temporary files
+.Rhistory
+.RData
+.Ruserdata
+
+# RStudio project files
+.Rproj.user/
+.Rproj
+inst/doc
+
+# Built package files
+*.tar.gz
+*.Rcheck/
+
+# OS files
+.DS_Store
+Thumbs.db

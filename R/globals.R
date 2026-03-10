@@ -1,0 +1,13 @@
+utils::globalVariables(c(
+  "response",
+  "answer",
+  "given",
+  ".",
+  ".response",
+  ".given",
+  ".answer",
+  ".answer_words",
+  ".match1",
+  ".spelling",
+  ".suggestion"
+))

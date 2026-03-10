@@ -1,0 +1,96 @@
+---
+title: "Getting Started with ctscore"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting Started with ctscore}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+# Introduction
+
+The *ctscore* package provides the function `ctscore()` for automatically scoring C-tests and cloze tests.
+
+It works on data frames that include the following columns:
+
+- `response` (required): the participant's response
+- `answer` (required): the correct answer or answers
+- `given` (optional): the letters given before the blank in a C-test
+
+When there are multiple correct answers, they should be separated with spaces in the `answer` column.
+If your data frame has a `given` column, it will be concatenated with the `response` column prior to scoring.
+
+# Installation
+
+You can install the package from GitHub using the code below.
+
+```{r eval=FALSE}
+install.packages("remotes")
+remotes::install_github("fredzenker/ctscore")
+```
+
+Once the package is installed, you can load it as follows:
+
+```{r}
+library(ctscore)
+```
+
+# Basic usage
+
+Assume you have a data frame called `dt` with your participants' responses.
+
+```{r}
+df <- data.frame(
+  task = c("ctest", "ctest", "ctest", "cloze", "cloze", "cloze"),
+  item = c("item1", "item2", "item3", "item1", "item2", "item3"),
+  given = c("ap", "ban", "che", NA, NA, NA),
+  response = c("ple", "ena", "rries", "dete", "elderbery", "pig"),
+  answer = c("apple", "banana melon", "cherry", "coconut date", "elderberry", "fig")
+)
+df
+```
+
+There are columns for `task` and `item` in addition to the required `response` and `answer` columns and the optional `given` column.
+The data frame includes both C-test responses and cloze test responses. 
+When there are multiple correct answers, they are separated with spaces in the `answer` column.
+
+To score the responses, all we need to do is run the `ctscore()` function on the data frame:
+
+```{r}
+scored <- ctscore(df)
+scored
+```
+
+We can see that a new column called `accuracy` has been added which assigns a binary TRUE ("correct") or FALSE ("incorrect") score to each response.
+Responses like "banena" for "banana" or "elerberry" for "elderberry" (i.e., misspellings) are scored as correct and 
+responses answers like "cherries" for "cherry" (i.e., other inflectional forms) and "pig" for "fig" (i.e., other lexical items) are scored as incorrect.
+
+To view the intermediate columns that the function uses in the scoring pipeline, set `keep_intermediate` to TRUE.
+
+```{r}
+scored <- ctscore(df, keep_intermediate = TRUE)
+scored
+```
+
+# How it works
+
+The `ctscore()` function goes through the following steps to score the responses in a data frame:
+
+1. Trim and lowercase the column names to avoid errors.
+2. Trim and lowercase the `response` column to avoid errors.
+3. If a `given` column has been provided, concatenate it with the `response` column.
+4. Check for a match between the `response` and `answer` columns. If they match, mark as correct. Otherwise, pass to next step.
+5. Check spelling of remaining responses using the `hunspell` package. If it is a correctly spelled word, mark as incorrect. Otherwise, pass to next step.
+6. Generate spelling suggestions for remaining responses using the `hunspell` package and check for a match between these suggestions and the `answer` column. If there is a match, mark as correct. Otherwise, mark as incorrect.
+
+# Thank you
+
+Thank you for your interest in the `ctscore` package. 
+Please get in touch via my website [https://fredzenker.github.io/](https://fredzenker.github.io/) if you have suggestions for improvements.
